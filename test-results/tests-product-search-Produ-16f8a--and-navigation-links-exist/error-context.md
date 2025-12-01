@@ -1,0 +1,254 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - text: 
+    - banner [ref=e4]:
+      - link "Automation Practice Site" [ref=e7] [cursor=pointer]:
+        - /url: https://practice.automationtesting.in
+        - img "Automation Practice Site" [ref=e8]
+      - generic:
+        - generic:
+          - generic:
+            - generic: 
+            - textbox "Search" [ref=e9]
+        - navigation:
+          - list [ref=e10]:
+            - listitem [ref=e11]:
+              - link "Shop" [ref=e12] [cursor=pointer]:
+                - /url: https://practice.automationtesting.in/shop/
+            - listitem [ref=e13]:
+              - link "My Account" [ref=e14] [cursor=pointer]:
+                - /url: https://practice.automationtesting.in/my-account/
+            - listitem [ref=e15]:
+              - link "Test Cases" [ref=e16] [cursor=pointer]:
+                - /url: https://practice.automationtesting.in/test-cases/
+            - listitem [ref=e17]:
+              - link "AT Site" [ref=e18] [cursor=pointer]:
+                - /url: http://automationtesting.in/
+            - listitem [ref=e19]:
+              - link "Demo Site" [ref=e20] [cursor=pointer]:
+                - /url: http://demo.automationtesting.in/Register.html
+            - listitem [ref=e21]:
+              - link " 0 items -₹0.00" [ref=e22] [cursor=pointer]:
+                - /url: https://practice.automationtesting.in/shop/
+                - generic [ref=e23]: 
+                - generic [ref=e24]: 0 items
+                - generic [ref=e25]: "-₹0.00"
+      - link "" [ref=e26] [cursor=pointer]:
+        - /url: "#"
+  - generic [ref=e32]:
+    - generic [ref=e41]:
+      - generic [ref=e44]:
+        - img "Shop Selenium Books" [ref=e47]
+        - img "HTML" [ref=e50]
+        - img "JavaScript" [ref=e53]
+      - img "Arrow" [ref=e55] [cursor=pointer]
+      - img "Arrow" [ref=e57] [cursor=pointer]
+    - generic [ref=e62]:
+      - heading "new arrivals" [level=2] [ref=e67]
+      - generic [ref=e69]:
+        - list [ref=e73]:
+          - listitem [ref=e74]:
+            - link "Selenium Ruby Selenium Ruby ₹500.00" [ref=e75] [cursor=pointer]:
+              - /url: https://practice.automationtesting.in/product/selenium-ruby/
+              - img "Selenium Ruby" [ref=e76]
+              - heading "Selenium Ruby" [level=3] [ref=e77]
+              - generic [ref=e79]: ₹500.00
+            - link "Add to basket" [ref=e80] [cursor=pointer]:
+              - /url: /?add-to-cart=160
+        - list [ref=e84]:
+          - listitem [ref=e85]:
+            - link "Sale! Thinking in HTML Thinking in HTML ₹450.00 ₹400.00" [ref=e86] [cursor=pointer]:
+              - /url: https://practice.automationtesting.in/product/thinking-in-html/
+              - generic [ref=e87]: Sale!
+              - img "Thinking in HTML" [ref=e88]
+              - heading "Thinking in HTML" [level=3] [ref=e89]
+              - generic [ref=e90]:
+                - deletion [ref=e91]:
+                  - generic [ref=e92]: ₹450.00
+                - insertion [ref=e93]:
+                  - generic [ref=e94]: ₹400.00
+            - link "Add to basket" [ref=e95] [cursor=pointer]:
+              - /url: /?add-to-cart=163
+        - list [ref=e99]:
+          - listitem [ref=e100]:
+            - link "Mastering JavaScript Mastering JavaScript ₹350.00" [ref=e101] [cursor=pointer]:
+              - /url: https://practice.automationtesting.in/product/mastering-javascript/
+              - img "Mastering JavaScript" [ref=e102]
+              - heading "Mastering JavaScript" [level=3] [ref=e103]
+              - generic [ref=e105]: ₹350.00
+            - link "Add to basket" [ref=e106] [cursor=pointer]:
+              - /url: /?add-to-cart=165
+    - generic [ref=e109]:
+      - paragraph [ref=e113]:
+        - insertion [ref=e114]:
+          - generic [ref=e116]:
+            - generic "Estos son temas relacionados con el artículo que podrían interesarte" [ref=e117]: Ver más
+            - link "Salud" [ref=e118] [cursor=pointer]:
+              - img [ref=e120]
+              - text: Salud
+            - link "ciencias" [ref=e122] [cursor=pointer]:
+              - img [ref=e124]
+              - text: ciencias
+            - link "la ciencia" [ref=e126] [cursor=pointer]:
+              - img [ref=e128]
+              - text: la ciencia
+            - link "Ciencia" [ref=e130] [cursor=pointer]:
+              - img [ref=e132]
+              - text: Ciencia
+            - link "Ciencias" [ref=e134] [cursor=pointer]:
+              - img [ref=e136]
+              - text: Ciencias
+            - link "Comprar vitaminas y suplementos" [ref=e138] [cursor=pointer]:
+              - img [ref=e140]
+              - text: Comprar vitaminas y suplementos
+      - paragraph [ref=e145]:
+        - insertion [ref=e146]:
+          - generic [ref=e148]:
+            - generic "Estos son temas relacionados con el artículo que podrían interesarte" [ref=e149]: Ver más
+            - link "Salud" [ref=e150] [cursor=pointer]:
+              - img [ref=e152]
+              - text: Salud
+            - link "la ciencia" [ref=e154] [cursor=pointer]:
+              - img [ref=e156]
+              - text: la ciencia
+            - link "ciencias" [ref=e158] [cursor=pointer]:
+              - img [ref=e160]
+              - text: ciencias
+            - link "Comprar vitaminas y suplementos" [ref=e162] [cursor=pointer]:
+              - img [ref=e164]
+              - text: Comprar vitaminas y suplementos
+            - link "Ciencia" [ref=e166] [cursor=pointer]:
+              - img [ref=e168]
+              - text: Ciencia
+            - link "Ciencias" [ref=e170] [cursor=pointer]:
+              - img [ref=e172]
+              - text: Ciencias
+      - paragraph [ref=e177]:
+        - insertion [ref=e178]:
+          - generic [ref=e180]:
+            - generic "Estos son temas relacionados con el artículo que podrían interesarte" [ref=e181]: Ver más
+            - link "Comprar vitaminas y suplementos" [ref=e182] [cursor=pointer]:
+              - img [ref=e184]
+              - text: Comprar vitaminas y suplementos
+            - link "Ciencias" [ref=e186] [cursor=pointer]:
+              - img [ref=e188]
+              - text: Ciencias
+            - link "Salud" [ref=e190] [cursor=pointer]:
+              - img [ref=e192]
+              - text: Salud
+            - link "Ciencia" [ref=e194] [cursor=pointer]:
+              - img [ref=e196]
+              - text: Ciencia
+            - link "ciencias" [ref=e198] [cursor=pointer]:
+              - img [ref=e200]
+              - text: ciencias
+            - link "la ciencia" [ref=e202] [cursor=pointer]:
+              - img [ref=e204]
+              - text: la ciencia
+      - paragraph [ref=e209]:
+        - insertion [ref=e210]:
+          - generic [ref=e212]:
+            - generic "Estos son temas relacionados con el artículo que podrían interesarte" [ref=e213]: Ver más
+            - link "Salud" [ref=e214] [cursor=pointer]:
+              - img [ref=e216]
+              - text: Salud
+            - link "Ciencia" [ref=e218] [cursor=pointer]:
+              - img [ref=e220]
+              - text: Ciencia
+            - link "la ciencia" [ref=e222] [cursor=pointer]:
+              - img [ref=e224]
+              - text: la ciencia
+            - link "Ciencias" [ref=e226] [cursor=pointer]:
+              - img [ref=e228]
+              - text: Ciencias
+            - link "Comprar vitaminas y suplementos" [ref=e230] [cursor=pointer]:
+              - img [ref=e232]
+              - text: Comprar vitaminas y suplementos
+            - link "ciencias" [ref=e234] [cursor=pointer]:
+              - img [ref=e236]
+              - text: ciencias
+  - contentinfo [ref=e239]:
+    - generic [ref=e242]:
+      - generic [ref=e243]:
+        - link "Site Logo" [ref=e246] [cursor=pointer]:
+          - /url: http://practice.automationtesting.in/
+          - img "Site Logo" [ref=e247]
+        - list [ref=e249]:
+          - listitem [ref=e250]:
+            - link "" [ref=e251] [cursor=pointer]:
+              - /url: https://twitter.com/krishnasakinala
+              - generic [ref=e252]: 
+          - listitem [ref=e253]:
+            - link "" [ref=e254] [cursor=pointer]:
+              - /url: https://www.facebook.com/automationtesting2016/
+              - generic [ref=e255]: 
+          - listitem [ref=e256]:
+            - link "" [ref=e257] [cursor=pointer]:
+              - /url: https://plus.google.com/105286300926085335367
+              - generic [ref=e258]: 
+          - listitem [ref=e259]:
+            - link "" [ref=e260] [cursor=pointer]:
+              - /url: https://www.youtube.com/channel/UCmQRa3pWM9zsB474URz8ESg
+              - generic [ref=e261]: 
+          - listitem [ref=e262]:
+            - link "" [ref=e263] [cursor=pointer]:
+              - /url: https://www.linkedin.com/nhome/?trk=hb_signin
+              - generic [ref=e264]: 
+      - insertion [ref=e268]:
+        - generic [ref=e270]:
+          - generic "Estos son temas relacionados con el artículo que podrían interesarte" [ref=e271]: Ver más
+          - link "Ciencias" [ref=e272] [cursor=pointer]:
+            - img [ref=e274]
+            - text: Ciencias
+          - link "Ciencia" [ref=e276] [cursor=pointer]:
+            - img [ref=e278]
+            - text: Ciencia
+          - link "Comprar vitaminas y suplementos" [ref=e280] [cursor=pointer]:
+            - img [ref=e282]
+            - text: Comprar vitaminas y suplementos
+          - link "la ciencia" [ref=e284] [cursor=pointer]:
+            - img [ref=e286]
+            - text: la ciencia
+          - link "ciencias" [ref=e288] [cursor=pointer]:
+            - img [ref=e290]
+            - text: ciencias
+          - link "Salud" [ref=e292] [cursor=pointer]:
+            - img [ref=e294]
+            - text: Salud
+      - insertion [ref=e299]:
+        - generic [ref=e301]:
+          - generic "Estos son temas relacionados con el artículo que podrían interesarte" [ref=e302]: Ver más
+          - link "Ciencia" [ref=e303] [cursor=pointer]:
+            - img [ref=e305]
+            - text: Ciencia
+          - link "ciencias" [ref=e307] [cursor=pointer]:
+            - img [ref=e309]
+            - text: ciencias
+          - link "la ciencia" [ref=e311] [cursor=pointer]:
+            - img [ref=e313]
+            - text: la ciencia
+          - link "Ciencias" [ref=e315] [cursor=pointer]:
+            - img [ref=e317]
+            - text: Ciencias
+          - link "Comprar vitaminas y suplementos" [ref=e319] [cursor=pointer]:
+            - img [ref=e321]
+            - text: Comprar vitaminas y suplementos
+          - link "Salud" [ref=e323] [cursor=pointer]:
+            - img [ref=e325]
+            - text: Salud
+      - generic [ref=e328]:
+        - heading "Subscribe Here" [level=4] [ref=e329]
+        - generic [ref=e331]:
+          - paragraph [ref=e332]:
+            - textbox "Your email address" [ref=e333]
+          - paragraph [ref=e334]:
+            - button "Subscribe" [ref=e335] [cursor=pointer]
+    - generic [ref=e338]:
+      - text: ©
+      - link "Automation Practice Site" [ref=e339] [cursor=pointer]:
+        - /url: https://practice.automationtesting.in
+      - text: "2025"
+```

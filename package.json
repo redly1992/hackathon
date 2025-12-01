@@ -12,7 +12,15 @@
     "test": "node test.js",
     "list-agents": "node -e \"import('fs').then(fs => console.log(fs.readdirSync('agents').filter(f => f.endsWith('.md')).join('\\n')))\""
   },
-  "keywords": ["ai", "agents", "copilot", "workflow"],
+  "keywords": [
+    "ai",
+    "agents",
+    "copilot",
+    "workflow"
+  ],
   "author": "",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
 }
