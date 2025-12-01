@@ -1,282 +1,207 @@
-# 🌱 Playwright Spec Toolkit
+# Multi-Agent Workflow Tool
 
-> **AI Hackathon Project** - Markdown-driven E2E testing with multi-agent AI architecture
+A powerful multi-agent system that chains AI agents together using GitHub Copilot CLI. Each agent's output becomes the next agent's input, creating sophisticated AI workflows.
 
-An AI-powered toolkit for generating and running Playwright tests from markdown scenarios, inspired by [GitHub spec-kit](https://github.com/github/spec-kit).
+## 🌟 Features
 
-## ✨ What is This?
+- **Multi-Agent Chain**: Connect multiple AI agents in sequence
+- **Markdown-Based Agents**: Define agents with simple markdown files
+- **Flexible Workflow**: Choose which agents to run and in what order
+- **Extensible**: Easily add more agents by creating new markdown files
+- **Copilot-Powered**: Leverages GitHub Copilot CLI for AI processing
 
-Write your E2E tests in **plain English markdown**, and let AI agents transform them into **executable Playwright tests**.
-
-```markdown
-## Login Test
-1. Navigate to "https://app.example.com/login"
-2. Type "user@example.com" in the email input
-3. Type "password123" in the password input
-4. Click on the "Login" button
-5. Verify that the URL contains "/dashboard"
-```
-
-↓ **Becomes** ↓
-
-```typescript
-test('Login Test', async ({ page }) => {
-  await page.goto('https://app.example.com/login');
-  await page.fill('input[type="email"]', 'user@example.com');
-  await page.fill('input[type="password"]', 'password123');
-  await page.click('button:has-text("Login")');
-  await expect(page).toHaveURL(/\/dashboard/);
-});
-```
-
-## 🚀 Features
-
-- 📖 **Markdown-First** - Write test scenarios in natural language
-- 🤖 **Multi-Agent AI** - 5 specialized agents working in pipeline
-- 🔨 **Auto-Generation** - Convert scenarios to Playwright tests
-- 🧠 **MCP Integration** - AI-powered test generation via Model Context Protocol
-- 🏃 **Auto-Execution** - Run tests and collect results
-- 🔧 **Auto-Fix** - Intelligent analysis and fixing of failures
-- 📊 **Auto-Report** - Beautiful markdown reports with insights
-- ⚡ **One Command** - Complete workflow with `all` command
-
-## Architecture
-
-The toolkit follows a multi-agent design where each agent has a specific responsibility:
-
-1. **Scenario Reader Agent** - Parses markdown test scenarios into structured data
-2. **Test Generator Agent** - Generates Playwright test files from scenarios (uses Playwright MCP)
-3. **Test Runner Agent** - Executes Playwright tests and collects results
-4. **Test Fixer Agent** - Analyzes failures and automatically fixes common issues
-5. **Reporter Agent** - Generates detailed test execution reports
-
-## 🎯 Quick Start (2 minutes)
-
-### 1. Install
-```bash
-npm install
-npm run build
-```
-
-### 2. Try It!
-```bash
-# Run the complete workflow on example scenario
-npm run cli all scenarios/login-tests.md
-
-# What happens:
-# ✅ Parses markdown scenario
-# ✅ Generates 3 Playwright test files
-# ✅ Runs the tests
-# ✅ Analyzes failures and fixes them
-# ✅ Creates a detailed report
-```
-
-### 3. View Results
-```bash
-# See generated Playwright tests
-ls tests/generated/
-
-# Read the test execution report
-cat reports/report.md
-```
-
-**That's it!** You just went from markdown to working Playwright tests. 🎉
-
-## CLI Commands
-
-### `playspec all`
-Run the complete workflow (read → generate → run → fix → report)
-
-```bash
-npm run cli all <scenario.md> [options]
-```
-
-### `playspec read`
-Parse a markdown scenario file
-
-```bash
-npm run cli read <scenario.md> [-v]
-```
-
-### `playspec generate`
-Generate Playwright tests from a scenario
-
-```bash
-npm run cli generate <scenario.md> [-o <output-dir>] [-v]
-```
-
-### `playspec run`
-Execute Playwright tests
-
-```bash
-npm run cli run [-d <test-dir>] [-v]
-```
-
-### `playspec fix`
-Analyze and fix failing tests
-
-```bash
-npm run cli fix [-d <test-dir>] [-r <report-file>] [-v]
-```
-
-### `playspec report`
-Generate test execution report
-
-```bash
-npm run cli report [-i <results.json>] [-o <report.md>] [-v]
-```
-
-## Markdown Scenario Format
-
-### Basic Structure
-
-```markdown
-# Feature Name
-
-Brief description of the feature being tested.
-
-## Test Case Name
-
-Description of what this test verifies.
-
-### Test Steps
-
-1. Navigate to "https://example.com"
-2. Click on the "Button Text" button
-3. Type "value" in the input field
-4. Verify that the element is visible
-
-### Expected Results
-
-- List of expected outcomes
-- What should happen when test passes
-```
-
-### Supported Actions
-
-- **Navigate**: `Navigate to "URL"`
-- **Click**: `Click on "element"`
-- **Type**: `Type "text" in "element"`
-- **Select**: `Select "option" from "dropdown"`
-- **Verify**: `Verify that "condition"`
-- **Wait**: `Wait for "element"`
-- **Hover**: `Hover on "element"`
-
-### Preconditions (Optional)
-
-```markdown
-### Preconditions
-
-- User is logged in
-- Database is seeded with test data
-```
-
-### Expected Results (Optional)
-
-```markdown
-### Expected Results
-
-- Form is submitted successfully
-- User sees confirmation message
-```
-
-## Example Scenarios
-
-Two example scenarios are provided:
-
-1. **`scenarios/login-tests.md`** - Common login test cases
-2. **`scenarios/shopping-cart-tests.md`** - E-commerce cart functionality
-
-Try them out:
-
-```bash
-npm run cli all scenarios/login-tests.md
-npm run cli all scenarios/shopping-cart-tests.md
-```
-
-## Project Structure
+## 📁 Project Structure
 
 ```
 hackathon/
-├── src/
-│   ├── agents/
-│   │   ├── scenario-reader.ts    # Markdown parser agent
-│   │   ├── test-generator.ts     # Test generation agent
-│   │   ├── test-runner.ts        # Test execution agent
-│   │   ├── test-fixer.ts         # Test fixing agent
-│   │   └── reporter.ts           # Report generation agent
-│   └── cli.ts                    # CLI interface
-├── scenarios/                    # Test scenarios in markdown
-├── tests/generated/              # Generated Playwright tests
-├── reports/                      # Test execution reports
+├── agents/
+│   ├── agent-a.md      # Data Analyzer agent
+│   ├── agent-b.md      # Report Generator agent
+│   ├── agent-c.md      # Action Planner agent
+│   └── [your-agent].md # Add more agents here
+├── index.js            # Main CLI tool
 ├── package.json
-├── tsconfig.json
-└── playwright.config.ts
+└── README.md
 ```
 
-## MCP Integration
+## 🚀 Quick Start
 
-The toolkit uses **Model Context Protocol (MCP)** for AI-enhanced test generation!
-
-### ✨ What is MCP?
-
-MCP is an open protocol by Anthropic that standardizes how AI applications connect to data sources and tools. It's like "USB-C for AI" - providing a universal connector for AI capabilities.
-
-### 🚀 How to Use
+### 1. Install Dependencies
 
 ```bash
-# MCP-enhanced generation (enabled by default)
-npm run cli generate scenarios/login-tests.md -v
-
-# Output shows:
-# Using MCP-enhanced generation
-# MCP Test Generator initialized
-# ✓ MCP generator connected
-
-# Disable MCP if needed
-npm run cli generate scenarios/login-tests.md --no-mcp
+npm install
 ```
 
-### 🎯 Benefits
+### 2. Run the Multi-Agent Workflow
 
-- **Smart Selectors** - AI generates optimal selectors using accessibility roles, data-testid, and semantic patterns
-- **Context-Aware Code** - Understands test intent and generates idiomatic Playwright code  
-- **Best Practices** - Automatically applies proper waiting strategies, error handling, and assertions
-- **Self-Healing Tests** - Creates resilient selectors that adapt to minor UI changes
-
-### 📊 Example Improvement
-
-**Before MCP:**
-```typescript
-await page.fill('input', 'test@example.com');
-await page.click('button:has-text("the Login")');
+**Basic usage (runs agent-a → agent-b):**
+```bash
+node index.js "Analyze sales data: Q1=100 units, Q2=150 units, Q3=200 units"
 ```
 
-**After MCP:**
-```typescript
-// Smart selector with multiple fallback strategies
-await page.locator('input[type="email"], input[name="email"], [data-testid*="email"]').fill('test@example.com');
-
-// Accessible selector with role attribute
-await page.locator('button:has-text("Login"), [role="button"]:has-text("Login")').click();
+**Python version (alternative):**
+```bash
+python multi_agent.py "Analyze sales data: Q1=100 units, Q2=150 units"
 ```
 
-### 📖 Learn More
+**Custom agent sequence:**
+```bash
+node index.js "Your input here" agent-a agent-b
+```
 
-See **[`MCP-INTEGRATION.md`](MCP-INTEGRATION.md)** for complete documentation:
-- Architecture details
-- Smart selector generation logic
-- Configuration options
-- Future enhancements
+**Single agent:**
+```bash
+node index.js "Your question" agent-a
+```
 
-## Contributing
+## 🤖 Built-in Agents
 
-This toolkit was built for an AI hackathon. Contributions and improvements are welcome!
+### Agent A - Data Analyzer
+- **Role**: Analyzes data and extracts insights
+- **Output**: Structured analysis with metrics, trends, and insights
+- **Best for**: Data analysis, pattern recognition, metrics extraction
 
-## License
+### Agent B - Report Generator
+- **Role**: Transforms analysis into professional reports
+- **Input**: Analysis results from Agent A
+- **Output**: Polished report with executive summary and recommendations
+- **Best for**: Documentation, presentations, business reports
+
+### Agent C - Action Planner
+- **Role**: Creates actionable plans from reports
+- **Input**: Report from Agent B
+- **Output**: Time-bound action plan with priorities and resources
+- **Best for**: Project planning, task breakdown, implementation strategy
+
+## 🔧 How It Works
+
+1. **Agent Definition**: Each agent is defined in a markdown file in `agents/`
+2. **CLI Execution**: Run the tool with your input text
+3. **Sequential Processing**:
+   - Agent A receives your input
+   - Agent A processes via Copilot CLI with its context
+   - Agent A's output → Agent B's input
+   - Agent B processes and produces final output
+4. **Result**: Final agent's output is displayed
+
+## ➕ Adding New Agents
+
+Create a new markdown file in the `agents/` folder:
+
+```markdown
+# Agent C - Your Agent Name
+
+## Role
+Describe the agent's role and purpose
+
+## Instructions
+1. Step-by-step instructions
+2. What the agent should do
+3. How to process input
+
+## Output Format
+Define the expected output format
+
+## Example
+Show an example transformation
+```
+
+Then use it:
+```bash
+node index.js "Your input" agent-a agent-c
+```
+
+## 💡 Use Cases
+
+### Example 1: Data Analysis Pipeline
+```bash
+node index.js "Sales metrics: January $50k, February $65k, March $80k"
+```
+- Agent A analyzes growth patterns
+- Agent B creates executive report
+
+### Example 2: Custom Workflow
+```bash
+node index.js "Summarize customer feedback" agent-a agent-b
+```
+
+### Example 3: Research to Report
+```bash
+node index.js "What are AI trends in 2025?" agent-a agent-b
+```
+
+## 🎯 Command-Line Options
+
+```
+node index.js "<user-input>" [agent-names...]
+```
+
+**Parameters:**
+- `user-input` (required): Your question or data to process
+- `agent-names` (optional): Space-separated list of agents to run in order
+  - Default: `agent-a agent-b`
+
+**Examples:**
+```bash
+# Default workflow
+node index.js "Analyze this data"
+
+# Custom agents
+node index.js "Your input" agent-a agent-c agent-b
+
+# Single agent
+node index.js "Quick analysis" agent-a
+
+# Help
+node index.js
+```
+
+## 📋 Requirements
+
+- Node.js (v14 or higher)
+- npm or yarn
+- GitHub Copilot CLI access
+
+## 🛠️ Development
+
+### Project Dependencies
+
+- `@githubnext/copilot-cli`: GitHub's Copilot CLI tool
+
+### File Structure
+
+- **index.js**: Main orchestrator that chains agents
+- **agents/*.md**: Agent definitions (easily extensible)
+- **package.json**: Project configuration
+
+## 🔄 Workflow Diagram
+
+```
+User Input
+    ↓
+[Agent A: Analyzer]
+    ↓ (output)
+[Agent B: Report Generator]
+    ↓ (output)
+Final Result
+```
+
+## 🤝 Contributing
+
+To add new agents:
+1. Create `agents/agent-name.md`
+2. Define role, instructions, and output format
+3. Run with: `node index.js "input" agent-name`
+
+## 📝 License
 
 MIT
 
+## 🎓 Learn More
+
+- [GitHub Copilot CLI](https://githubnext.com/projects/copilot-cli)
+- [Multi-Agent Systems](https://en.wikipedia.org/wiki/Multi-agent_system)
+
 ---
 
-Built with ❤️ for the AI Hackathon
+**Built with ❤️ using GitHub Copilot CLI**

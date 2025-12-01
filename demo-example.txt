@@ -1,0 +1,7 @@
+Analyze the following sales performance data:
+- January: 1,200 units sold, revenue $48,000
+- February: 1,450 units sold, revenue $58,000
+- March: 1,800 units sold, revenue $72,000
+- April: 2,100 units sold, revenue $84,000
+
+What trends do you see and what insights can you provide?

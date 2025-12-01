@@ -1,384 +1,223 @@
-# Getting Started with Playwright Spec Toolkit
+# Multi-Agent Workflow Tool - Quick Start Guide
 
-This guide will help you get started with the Playwright Spec Toolkit for the AI hackathon.
+## 🎯 Overview
 
-## What is This?
+This tool orchestrates multiple AI agents using GitHub Copilot CLI. Each agent receives input, processes it with its specific role/instructions, and passes output to the next agent.
 
-The Playwright Spec Toolkit is an AI-powered testing framework that:
-- Reads test scenarios written in **simple markdown**
-- Automatically generates **executable Playwright tests**
-- Runs tests and **analyzes failures**
-- Provides **detailed reports**
+## 🏗️ Architecture
 
-## Installation
-
-```bash
-# Install dependencies
-npm install
-
-# Build the project
-npm run build
+```
+User Input
+    ↓
+┌─────────────────────┐
+│   Agent A           │  ← Reads agent-a.md (Data Analyzer)
+│   (Copilot CLI)     │
+└─────────────────────┘
+    ↓ (output becomes next input)
+┌─────────────────────┐
+│   Agent B           │  ← Reads agent-b.md (Report Generator)
+│   (Copilot CLI)     │
+└─────────────────────┘
+    ↓
+Final Result
 ```
 
-## Your First Test
+## 📋 Available Agents
 
-### Step 1: Write a Scenario
+| Agent | Role | Purpose |
+|-------|------|---------|
+| `agent-a` | Data Analyzer | Analyzes data, extracts insights, calculates metrics |
+| `agent-b` | Report Generator | Creates professional reports with recommendations |
+| `agent-c` | Action Planner | Develops actionable plans with timelines |
 
-Create a file `scenarios/my-test.md`:
+## 🚀 Usage
 
+### Basic Command Structure
+```bash
+node index.js "<your-input>" [agent-names...]
+```
+
+### Examples
+
+#### 1. Default Workflow (A → B)
+```bash
+node index.js "Analyze sales: Q1=$100k, Q2=$150k, Q3=$200k"
+```
+- Agent A analyzes the data
+- Agent B creates a professional report
+
+#### 2. Custom Agent Sequence
+```bash
+node index.js "Customer satisfaction dropped from 4.5 to 3.2 stars" agent-a agent-b agent-c
+```
+- Agent A analyzes the problem
+- Agent B creates a report
+- Agent C develops an action plan
+
+#### 3. Single Agent
+```bash
+node index.js "Quick analysis of traffic trends" agent-a
+```
+- Only Agent A processes the input
+
+#### 4. Different Sequence
+```bash
+node index.js "Launch metrics: 500 signups, 120 conversions" agent-a agent-c
+```
+- Agent A analyzes
+- Agent C creates action plan (skips B)
+
+## 🔧 How It Works
+
+1. **Load Agents**: Reads all `.md` files from `agents/` folder
+2. **Parse Input**: Takes your input text and first agent name
+3. **Execute Chain**:
+   - Send input + agent description to Copilot CLI
+   - Get response from Copilot
+   - Use response as input for next agent
+   - Repeat until all agents complete
+4. **Display Results**: Shows each agent's output
+
+## ➕ Adding New Agents
+
+1. Create `agents/agent-name.md`:
 ```markdown
-# My Application Tests
+# Agent Name - Your Role
 
-## Homepage Load Test
+## Role
+Describe what this agent does
 
-### Test Steps
+## Instructions
+1. Clear step-by-step instructions
+2. What to do with input
+3. How to format output
 
-1. Navigate to "https://example.com"
-2. Verify that the page title contains "Example"
-3. Click on the "Get Started" button
-4. Verify that the URL contains "/start"
+## Output Format
+Define expected output structure
 ```
 
-### Step 2: Generate and Run
-
+2. Use it:
 ```bash
-# Option 1: Run everything at once
-npm run cli all scenarios/my-test.md
-
-# Option 2: Step by step
-npm run cli generate scenarios/my-test.md
-npm run cli run
-npm run cli report
+node index.js "Your input" agent-name
 ```
 
-## Command Reference
+## 💡 Best Practices
 
-### `all` - Complete Workflow
-Runs the entire pipeline: read → generate → run → fix → report
+### For Input
+- Be specific and clear
+- Include relevant data/context
+- Use structured format when possible
 
+### For Agents
+- Define clear roles and boundaries
+- Specify output format
+- Include examples in agent definitions
+- Keep instructions focused
+
+### For Workflows
+- Start with 2-3 agents max
+- Chain agents logically
+- Test each agent individually first
+
+## 🎓 Example Workflows
+
+### Business Analysis Pipeline
 ```bash
-npm run cli all <scenario-file.md> [options]
-
-Options:
-  -o, --output <dir>    Output directory (default: tests/generated)
-  -v, --verbose         Show detailed output
+node index.js "Monthly revenue: Jan $50k, Feb $65k, Mar $80k, Apr $95k" agent-a agent-b
 ```
+**Result**: Analysis → Professional Report
 
-**Example:**
+### Full Strategy Development
 ```bash
-npm run cli all scenarios/login-tests.md -v
+node index.js "Market opportunity: 10k potential customers, $500 avg value" agent-a agent-b agent-c
 ```
+**Result**: Analysis → Report → Action Plan
 
-### `read` - Parse Scenario
-Parse and validate a markdown scenario
-
+### Quick Insights
 ```bash
-npm run cli read <scenario-file.md> [-v]
+node index.js "Website: 5k visitors → 15k visitors in 3 months" agent-a
+```
+**Result**: Quick analysis only
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+**Issue**: Agent not found
+```
+❌ Agent "agent-x" not found
+```
+**Solution**: Check agent filename in `agents/` folder (must be `agent-x.md`)
+
+**Issue**: Copilot CLI error
+```
+❌ Copilot CLI failed
+```
+**Solution**: Ensure GitHub Copilot CLI is installed and authenticated
+
+**Issue**: No output
+```
+No agents found
+```
+**Solution**: Ensure `.md` files exist in `agents/` folder
+
+## 📊 Output Structure
+
+Each agent execution shows:
+```
+📋 Executing Agent: AGENT-NAME
+------------------------------------------------------------
+Input: [preview of input text]
+
+⏳ Processing...
+
+✅ AGENT-NAME Output:
+[Agent's response from Copilot CLI]
+
+============================================================
 ```
 
-**Example:**
-```bash
-npm run cli read scenarios/login-tests.md
-```
-
-### `generate` - Create Tests
-Generate Playwright test files from scenarios
-
-```bash
-npm run cli generate <scenario-file.md> [options]
-
-Options:
-  -o, --output <dir>    Output directory (default: tests/generated)
-  -v, --verbose         Show detailed output
-```
-
-**Example:**
-```bash
-npm run cli generate scenarios/shopping-cart-tests.md -o tests/cart
-```
-
-### `run` - Execute Tests
-Run the generated Playwright tests
-
-```bash
-npm run cli run [options]
-
-Options:
-  -d, --dir <dir>       Test directory (default: tests/generated)
-  -v, --verbose         Show detailed output
-```
-
-**Example:**
-```bash
-npm run cli run -d tests/generated -v
-```
-
-### `fix` - Auto-Fix Failures
-Analyze and automatically fix common test failures
-
-```bash
-npm run cli fix [options]
-
-Options:
-  -d, --dir <dir>       Test directory (default: tests/generated)
-  -r, --report <file>   Results file (default: reports/results.json)
-  -v, --verbose         Show detailed output
-```
-
-**Example:**
-```bash
-npm run cli fix -v
-```
-
-### `report` - Generate Report
-Create a detailed markdown report of test results
-
-```bash
-npm run cli report [options]
-
-Options:
-  -i, --input <file>    Results file (default: reports/results.json)
-  -o, --output <file>   Report file (default: reports/report.md)
-  -v, --verbose         Show detailed output
-```
-
-**Example:**
-```bash
-npm run cli report -o reports/my-report.md
-```
-
-## Writing Effective Scenarios
-
-### Basic Structure
-
-```markdown
-# Feature Name
-
-Brief description of what you're testing.
-
-## Test Case Name
-
-What this specific test verifies.
-
-### Test Steps
-
-1. Step one
-2. Step two
-3. Step three
-
-### Expected Results
-
-- What should happen
-- Additional outcomes
-```
-
-### Supported Actions
-
-#### Navigation
-```markdown
-1. Navigate to "https://example.com/page"
-2. Go to "https://example.com/other"
-```
-
-#### Clicking
-```markdown
-1. Click on "Submit" button
-2. Click on the "Login" link
-3. Click on the save button
-```
-
-#### Typing/Filling
-```markdown
-1. Type "user@example.com" in the email input
-2. Enter "password123" in the password input
-3. Fill "John Doe" in the name field
-```
-
-#### Selecting
-```markdown
-1. Select "Option 1" from the dropdown
-```
-
-#### Waiting
-```markdown
-1. Wait for the loading spinner
-2. Wait for the dashboard
-```
-
-#### Verification
-```markdown
-1. Verify that the page title contains "Welcome"
-2. Verify that the success message is visible
-3. Verify that the URL contains "/dashboard"
-4. Check that the error message contains "Invalid"
-```
-
-### Adding Context
-
-#### Preconditions
-```markdown
-### Preconditions
-
-- User is logged in
-- Database contains test data
-- Cart has 3 items
-```
-
-#### Expected Results
-```markdown
-### Expected Results
-
-- Form submits successfully
-- User receives confirmation email
-- Data is saved to database
-```
-
-## Example Scenarios
-
-Two complete examples are included:
-
-### 1. Login Tests
-```bash
-npm run cli all scenarios/login-tests.md
-```
-
-Covers:
-- Valid credentials
-- Invalid credentials
-- Empty fields validation
-
-### 2. Shopping Cart Tests
-```bash
-npm run cli all scenarios/shopping-cart-tests.md
-```
-
-Covers:
-- Adding products
-- Updating quantities
-- Removing items
-
-## Understanding the Output
-
-### Generated Tests
-Location: `tests/generated/`
-
-Each scenario becomes a separate `.spec.ts` file that you can:
-- Run directly with Playwright
-- Modify if needed
-- Commit to your repository
-
-### Reports
-Location: `reports/`
-
-- `results.json` - Raw test results from Playwright
-- `report.md` - Human-readable markdown report with:
-  - Pass/fail summary
-  - Failed test details with errors
-  - Execution time
-  - Stack traces
-
-## Advanced Usage
-
-### Multiple Scenarios
-Run all scenarios in a directory:
-
-```bash
-# Generate from all markdown files
-for file in scenarios/*.md; do
-  npm run cli generate "$file"
-done
-
-# Run all tests
-npm run cli run
-```
-
-### Custom Test Location
-```bash
-npm run cli generate scenarios/feature.md -o tests/feature
-npm run cli run -d tests/feature
-```
-
-### Integration with CI/CD
-```bash
-#!/bin/bash
-# ci-test.sh
-
-# Generate tests from scenarios
-npm run cli generate scenarios/critical-paths.md
-
-# Run tests
-npm run cli run
-
-# Generate report
-npm run cli report
-
-# Exit with test status
-exit $?
-```
-
-## Troubleshooting
-
-### Tests Not Found
-- Make sure you've run `generate` before `run`
-- Check that the output directory matches
-
-### Selector Issues
-The generator uses simple heuristics to convert natural language to selectors. For better results:
-- Be specific: "the Login button" not just "button"
-- Use keywords: "email input", "password input", "submit button"
-- For complex selectors, you can enhance the generator
-
-### Build Errors
-```bash
-# Clean rebuild
-rm -rf dist node_modules
-npm install
-npm run build
-```
-
-## MCP Integration (Future)
-
-The toolkit is designed to integrate with Playwright MCP for:
-- AI-powered selector generation
-- Smart test step creation
-- Context-aware assertions
-- Intelligent error fixing
-
-To enable MCP integration, you would:
-1. Connect to Playwright MCP server
-2. Use AI to enhance selector conversion
-3. Leverage AI for test fixing agent
-
-## Tips for the Hackathon
-
-1. **Start Simple**: Begin with basic scenarios to test the workflow
-2. **Iterate**: Run `all` command to see end-to-end results quickly
-3. **Check Generated Tests**: Review the `.spec.ts` files to understand what's created
-4. **Extend as Needed**: The agents are modular - enhance any part you need
-5. **Use Verbose Mode**: Add `-v` flag to see detailed progress
-
-## Architecture
+## 🔍 Understanding the Flow
 
 ```
-Scenario (MD) → Reader Agent → Parsed Data
-                                    ↓
-                            Generator Agent → Test Files (.spec.ts)
-                                                      ↓
-                                              Runner Agent → Results
-                                                      ↓
-                                              Fixer Agent → Fixed Tests
-                                                      ↓
-                                            Reporter Agent → Report (MD)
+┌──────────────────────────────────────────────┐
+│ 1. User runs: node index.js "data" agent-a  │
+└──────────────────────────────────────────────┘
+                    ↓
+┌──────────────────────────────────────────────┐
+│ 2. Load agent-a.md description               │
+└──────────────────────────────────────────────┘
+                    ↓
+┌──────────────────────────────────────────────┐
+│ 3. Call Copilot CLI with:                    │
+│    - Agent description (context)             │
+│    - User input                              │
+└──────────────────────────────────────────────┘
+                    ↓
+┌──────────────────────────────────────────────┐
+│ 4. Copilot processes and returns output     │
+└──────────────────────────────────────────────┘
+                    ↓
+┌──────────────────────────────────────────────┐
+│ 5. Display result to user                   │
+└──────────────────────────────────────────────┘
 ```
 
-Each agent is independent and can be enhanced or replaced!
+## 📝 Tips
 
-## Next Steps
+1. **Start Simple**: Test with basic inputs first
+2. **Iterate**: Refine agent descriptions based on results
+3. **Chain Wisely**: Ensure each agent's output works as next agent's input
+4. **Monitor**: Watch the console output to debug issues
+5. **Extend**: Add more agents as needed for your workflows
 
-1. Try the example scenarios
-2. Write your own scenario
-3. Explore the generated test files
-4. Customize the agents for your needs
-5. Present your results!
+## 🎯 Next Steps
 
-Good luck with the hackathon! 🚀
+1. Run the demo: `node index.js "Test data: 100, 200, 300"`
+2. Read example outputs in console
+3. Try custom agent sequences
+4. Create your own agents!
+
+---
+
+**Happy Agent Orchestration! 🤖**

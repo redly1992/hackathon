@@ -1,36 +1,18 @@
 {
-  "name": "playwright-spec-toolkit",
+  "name": "multi-agent-workflow",
   "version": "1.0.0",
-  "description": "AI-powered toolkit for generating and running Playwright tests from markdown scenarios",
-  "main": "dist/index.js",
-  "bin": {
-    "playspec": "dist/cli.js"
-  },
+  "description": "Multi-agent workflow system using GitHub Copilot CLI",
+  "main": "index.js",
+  "type": "module",
   "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch",
-    "test": "playwright test",
-    "cli": "node dist/cli.js"
+    "start": "node index.js",
+    "demo": "node index.js \"Analyze sales: Q1=100, Q2=150, Q3=200 units\"",
+    "demo-full": "node index.js \"Customer satisfaction dropped from 4.5 to 3.2. Issues: slow support, bugs, missing features\" agent-a agent-b agent-c",
+    "demo-quick": "node index.js \"Website traffic grew from 5k to 15k visitors\" agent-a",
+    "test": "node test.js",
+    "list-agents": "node -e \"import('fs').then(fs => console.log(fs.readdirSync('agents').filter(f => f.endsWith('.md')).join('\\n')))\""
   },
-  "keywords": [
-    "playwright",
-    "testing",
-    "ai",
-    "automation",
-    "spec-driven"
-  ],
+  "keywords": ["ai", "agents", "copilot", "workflow"],
   "author": "",
-  "license": "MIT",
-  "dependencies": {
-    "@playwright/mcp": "^0.0.49",
-    "@playwright/test": "^1.48.0",
-    "chalk": "^4.1.2",
-    "commander": "^12.1.0",
-    "marked": "^14.1.3"
-  },
-  "devDependencies": {
-    "@modelcontextprotocol/sdk": "^1.23.0",
-    "@types/node": "^22.10.1",
-    "typescript": "^5.7.2"
-  }
+  "license": "MIT"
 }
