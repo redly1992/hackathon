@@ -78,8 +78,9 @@ export class MCPTestGenerator {
       // Navigate if we have a navigation step
       const navStep = scenario.steps.find(s => s.action === 'navigate');
       if (navStep && navStep.target) {
-        // Use MCP navigate tool
-        testBody += `  await page.goto('${navStep.target}');\n`;
+        // Clean the URL - remove quotes if present
+        const cleanUrl = this.cleanQuotes(navStep.target);
+        testBody += `  await page.goto('${cleanUrl}');\n`;
       }
 
       // Process each step using MCP tools
@@ -378,7 +379,7 @@ ${testBody}  });
 
     // Priority 6: Button with text
     if (target.match(/button/i) || actionType === 'click') {
-      const buttonText = target.replace(/button/i, '').trim();
+      const buttonText = this.cleanQuotes(target.replace(/button/i, '').trim());
       if (buttonText) {
         return `button:has-text("${buttonText}"), [role="button"]:has-text("${buttonText}")`;
       }
@@ -387,7 +388,7 @@ ${testBody}  });
 
     // Priority 7: Link
     if (target.match(/link/i)) {
-      const linkText = target.replace(/link/i, '').trim();
+      const linkText = this.cleanQuotes(target.replace(/link/i, '').trim());
       if (linkText) {
         return `a:has-text("${linkText}")`;
       }

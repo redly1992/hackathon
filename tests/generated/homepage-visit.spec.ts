@@ -2,16 +2,11 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Simple Demo Test', () => {
   test('Homepage Visit', async ({ page }) => {
-  await page.goto('"https://playwright.dev"');
-  await page.waitForSelector('text=page to load', { state: 'visible' });
-  await expect(page.locator('body')).toContainText('playwright');
-  await page.click('button:has-text("Get started" link"), [role="button"]:has-text("Get started" link")');
-  await expect(page).toHaveURL(new RegExp('\/docs\/intro'));
+  await page.goto('https://www.google.com');
+  // TODO: Implement custom for Find search element
+  await page.fill('text=that element', 'a Red ga lam');
 
   // Expected Results:
-  // - Page loads successfully
-  // - Title is correct
-  // - Navigation works
-  // - Proper redirect occurs
+  // - Assert that the text is shows successfully
   });
 });
