@@ -1,0 +1,26 @@
+{
+  "workspace.name": "Spec-Kit AI Hackathon Project",
+  "recommended.extensions": [
+    "ms-playwright.playwright",
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint"
+  ],
+  "folders": [
+    {
+      "name": "📄 Source Code",
+      "path": "src"
+    },
+    {
+      "name": "📝 Specifications",
+      "path": "specs"
+    },
+    {
+      "name": "🎨 Examples",
+      "path": "examples"
+    },
+    {
+      "name": "🧪 Generated Tests",
+      "path": "generated-tests"
+    }
+  ]
+}
