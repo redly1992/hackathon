@@ -1,200 +1,171 @@
 #!/usr/bin/env node
 
 import { Command } from 'commander';
-import { resolve } from 'path';
-import { OrchestratorAgent } from './agents/orchestrator.agent.js';
-import { agentRegistry } from './agent.js';
-import { MarkdownParserAgent } from './agents/markdown-parser.agent.js';
-import { TestGeneratorAgent } from './agents/test-generator.agent.js';
-import { TestExecutorAgent } from './agents/test-executor.agent.js';
-import { TestValidatorAgent } from './agents/test-validator.agent.js';
-
-// Register all agents
-agentRegistry.register('MarkdownParser', MarkdownParserAgent);
-agentRegistry.register('TestGenerator', TestGeneratorAgent);
-agentRegistry.register('TestExecutor', TestExecutorAgent);
-agentRegistry.register('TestValidator', TestValidatorAgent);
-agentRegistry.register('Orchestrator', OrchestratorAgent);
+import { readScenario } from './agents/scenario-reader';
+import { generateTests } from './agents/test-generator';
+import { runTests } from './agents/test-runner';
+import { fixTests } from './agents/test-fixer';
+import { generateReport } from './agents/reporter';
+import chalk from 'chalk';
+import * as path from 'path';
 
 const program = new Command();
 
 program
-  .name('spec-kit')
-  .description('AI-powered testing toolkit for automated feature testing')
+  .name('playspec')
+  .description('AI-powered toolkit for generating and running Playwright tests from markdown scenarios')
   .version('1.0.0');
 
 program
+  .command('read')
+  .description('Read and parse a markdown test scenario')
+  .argument('<scenario>', 'Path to the markdown scenario file')
+  .option('-v, --verbose', 'Verbose output')
+  .action(async (scenario, options) => {
+    try {
+      console.log(chalk.blue('📖 Reading scenario...'));
+      const result = await readScenario(scenario, options.verbose);
+      console.log(chalk.green('✅ Scenario parsed successfully'));
+      console.log(JSON.stringify(result, null, 2));
+    } catch (error) {
+      console.error(chalk.red('❌ Error reading scenario:'), error);
+      process.exit(1);
+    }
+  });
+
+program
+  .command('generate')
+  .description('Generate Playwright tests from markdown scenario')
+  .argument('<scenario>', 'Path to the markdown scenario file')
+  .option('-o, --output <dir>', 'Output directory for generated tests', 'tests/generated')
+  .option('-v, --verbose', 'Verbose output')
+  .option('--no-mcp', 'Disable MCP-enhanced generation')
+  .action(async (scenario, options) => {
+    try {
+      console.log(chalk.blue('🔨 Generating tests from scenario...'));
+      const scenarioData = await readScenario(scenario, options.verbose);
+      const result = await generateTests(
+        scenarioData, 
+        options.output, 
+        options.verbose,
+        options.mcp !== false
+      );
+      console.log(chalk.green(`✅ Tests generated successfully at ${result.outputPath}`));
+    } catch (error) {
+      console.error(chalk.red('❌ Error generating tests:'), error);
+      process.exit(1);
+    }
+  });
+
+program
   .command('run')
-  .description('Run tests from markdown specifications')
-  .option('-d, --spec-dir <dir>', 'Directory containing spec files', './specs')
-  .option('-r, --retries <number>', 'Max retry attempts with auto-fix', '2')
-  .option('-v, --verbose', 'Verbose output', false)
-  .option('--mcp', 'Use MCP Playwright server', false)
+  .description('Run generated Playwright tests')
+  .option('-d, --dir <dir>', 'Test directory', 'tests/generated')
+  .option('-v, --verbose', 'Verbose output')
   .action(async (options) => {
-    const context = {
-      workDir: process.cwd(),
-      verbose: options.verbose,
-      mcpEnabled: options.mcp
-    };
-    
-    console.log('🚀 Spec-Kit AI - Starting test execution\n');
-    
-    const orchestrator = new OrchestratorAgent(context);
-    const result = await orchestrator.execute({
-      specDir: resolve(options.specDir),
-      maxRetries: parseInt(options.retries)
-    });
-    
-    if (result.success && result.data) {
-      const { totalTests, passedTests, failedTests } = result.data;
-      
-      console.log('\n📊 Final Results:');
-      console.log(`   Total Tests: ${totalTests}`);
-      console.log(`   ✓ Passed: ${passedTests}`);
-      console.log(`   ✗ Failed: ${failedTests}`);
-      console.log(`   Success Rate: ${totalTests > 0 ? ((passedTests / totalTests) * 100).toFixed(1) : 0}%`);
-      
-      if (options.verbose) {
-        console.log('\n📋 Task Execution Log:');
-        result.data.tasks.forEach(task => {
-          const duration = task.endTime && task.startTime 
-            ? `${task.endTime - task.startTime}ms` 
-            : 'N/A';
-          const status = task.status === 'completed' ? '✓' : 
-                        task.status === 'failed' ? '✗' : 
-                        task.status === 'running' ? '⟳' : '○';
-          console.log(`   ${status} [${task.agent}] ${task.name} (${duration})`);
-        });
+    try {
+      console.log(chalk.blue('🚀 Running tests...'));
+      const result = await runTests(options.dir, options.verbose);
+      if (result.success) {
+        console.log(chalk.green(`✅ All tests passed (${result.passed}/${result.total})`));
+      } else {
+        console.log(chalk.yellow(`⚠️  Some tests failed (${result.passed}/${result.total} passed)`));
       }
-      
-      process.exit(failedTests > 0 ? 1 : 0);
-    } else {
-      console.error('❌ Orchestration failed:', result.error);
+    } catch (error) {
+      console.error(chalk.red('❌ Error running tests:'), error);
       process.exit(1);
     }
   });
 
 program
-  .command('parse <specFile>')
-  .description('Parse a markdown spec file')
-  .option('-v, --verbose', 'Verbose output', false)
-  .action(async (specFile, options) => {
-    const context = {
-      workDir: process.cwd(),
-      verbose: options.verbose
-    };
-    
-    const parser = new MarkdownParserAgent(context);
-    const result = await parser.execute({ filePath: resolve(specFile) });
-    
-    if (result.success && result.data) {
-      console.log('✓ Parsed spec:', JSON.stringify(result.data, null, 2));
-    } else {
-      console.error('✗ Parse failed:', result.error);
+  .command('fix')
+  .description('Analyze and fix failing tests')
+  .option('-d, --dir <dir>', 'Test directory', 'tests/generated')
+  .option('-r, --report <file>', 'Test results report', 'reports/results.json')
+  .option('-v, --verbose', 'Verbose output')
+  .action(async (options) => {
+    try {
+      console.log(chalk.blue('🔧 Analyzing and fixing tests...'));
+      const result = await fixTests(options.dir, options.report, options.verbose);
+      console.log(chalk.green(`✅ Fixed ${result.fixedCount} tests`));
+    } catch (error) {
+      console.error(chalk.red('❌ Error fixing tests:'), error);
       process.exit(1);
     }
   });
 
 program
-  .command('generate <specFile>')
-  .description('Generate Playwright test from spec file')
-  .option('-v, --verbose', 'Verbose output', false)
-  .action(async (specFile, options) => {
-    const context = {
-      workDir: process.cwd(),
-      verbose: options.verbose
-    };
-    
-    const parser = new MarkdownParserAgent(context);
-    const parseResult = await parser.execute({ filePath: resolve(specFile) });
-    
-    if (!parseResult.success || !parseResult.data) {
-      console.error('✗ Parse failed:', parseResult.error);
-      process.exit(1);
-    }
-    
-    const generator = new TestGeneratorAgent(context);
-    const genResult = await generator.execute(parseResult.data);
-    
-    if (genResult.success && genResult.data) {
-      console.log('✓ Generated test file:', genResult.data.filePath);
-      console.log('\nTest code:');
-      console.log(genResult.data.code);
-    } else {
-      console.error('✗ Generation failed:', genResult.error);
+  .command('report')
+  .description('Generate test execution report')
+  .option('-i, --input <file>', 'Test results file', 'reports/results.json')
+  .option('-o, --output <file>', 'Output report file', 'reports/report.md')
+  .option('-v, --verbose', 'Verbose output')
+  .action(async (options) => {
+    try {
+      console.log(chalk.blue('📊 Generating report...'));
+      const result = await generateReport(options.input, options.output, options.verbose);
+      console.log(chalk.green(`✅ Report generated at ${result.outputPath}`));
+    } catch (error) {
+      console.error(chalk.red('❌ Error generating report:'), error);
       process.exit(1);
     }
   });
 
 program
-  .command('list-agents')
-  .description('List all registered agents')
-  .action(() => {
-    console.log('📦 Registered Agents:');
-    agentRegistry.listAgents().forEach(name => {
-      console.log(`   - ${name}`);
-    });
-  });
+  .command('all')
+  .description('Run complete workflow: read → generate → run → fix → report')
+  .argument('<scenario>', 'Path to the markdown scenario file')
+  .option('-o, --output <dir>', 'Output directory for generated tests', 'tests/generated')
+  .option('-v, --verbose', 'Verbose output')
+  .option('--no-mcp', 'Disable MCP-enhanced generation')
+  .action(async (scenario, options) => {
+    try {
+      console.log(chalk.bold.blue('\n🎯 Starting complete test workflow...\n'));
 
-program
-  .command('init')
-  .description('Initialize a new spec-kit project')
-  .action(async () => {
-    const { mkdir, writeFile } = await import('fs/promises');
-    const { join } = await import('path');
-    
-    console.log('🔧 Initializing spec-kit project...\n');
-    
-    // Create directories
-    await mkdir('specs', { recursive: true });
-    await mkdir('generated-tests', { recursive: true });
-    
-    // Create example spec files
-    const commonSpec = `# Common Login Test
-URL: https://example.com
-Type: common
-Description: Test basic login functionality
+      // Step 1: Read scenario
+      console.log(chalk.blue('Step 1/5: 📖 Reading scenario...'));
+      const scenarioData = await readScenario(scenario, options.verbose);
+      console.log(chalk.green('✅ Scenario parsed\n'));
 
-## Test Steps
+      // Step 2: Generate tests
+      console.log(chalk.blue('Step 2/5: 🔨 Generating tests...'));
+      const genResult = await generateTests(
+        scenarioData, 
+        options.output, 
+        options.verbose,
+        options.mcp !== false
+      );
+      console.log(chalk.green(`✅ Tests generated at ${genResult.outputPath}\n`));
 
-1. Navigate to URL
-2. Click on selector: .login-button
-3. Fill input[name='username'] with 'testuser'
-4. Fill input[name='password'] with 'password123'
-5. Click on button[type='submit']
-6. Assert text contains 'Welcome'
-`;
-    
-    await writeFile(join('specs', 'login.md'), commonSpec, 'utf-8');
-    
-    // Create playwright config
-    const playwrightConfig = `import { defineConfig, devices } from '@playwright/test';
+      // Step 3: Run tests
+      console.log(chalk.blue('Step 3/5: 🚀 Running tests...'));
+      const runResult = await runTests(options.output, options.verbose);
+      if (runResult.success) {
+        console.log(chalk.green(`✅ All tests passed (${runResult.passed}/${runResult.total})\n`));
+      } else {
+        console.log(chalk.yellow(`⚠️  Some tests failed (${runResult.passed}/${runResult.total} passed)\n`));
+        
+        // Step 4: Fix tests (only if there are failures)
+        console.log(chalk.blue('Step 4/5: 🔧 Fixing failed tests...'));
+        const fixResult = await fixTests(options.output, 'reports/results.json', options.verbose);
+        console.log(chalk.green(`✅ Fixed ${fixResult.fixedCount} tests\n`));
+        
+        // Re-run tests after fixing
+        console.log(chalk.blue('Re-running tests after fixes...'));
+        const rerunResult = await runTests(options.output, options.verbose);
+        console.log(chalk.green(`✅ Tests completed (${rerunResult.passed}/${rerunResult.total} passed)\n`));
+      }
 
-export default defineConfig({
-  testDir: './generated-tests',
-  fullyParallel: true,
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
-  reporter: 'html',
-  use: {
-    trace: 'on-first-retry',
-  },
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-  ],
-});
-`;
-    
-    await writeFile('playwright.config.ts', playwrightConfig, 'utf-8');
-    
-    console.log('✓ Created directories: specs/, generated-tests/');
-    console.log('✓ Created example spec: specs/login.md');
-    console.log('✓ Created playwright.config.ts');
-    console.log('\n🎉 Project initialized! Run "spec-kit run" to execute tests.');
+      // Step 5: Generate report
+      console.log(chalk.blue('Step 5/5: 📊 Generating report...'));
+      const reportResult = await generateReport('reports/results.json', 'reports/report.md', options.verbose);
+      console.log(chalk.green(`✅ Report generated at ${reportResult.outputPath}\n`));
+
+      console.log(chalk.bold.green('🎉 Workflow completed successfully!\n'));
+    } catch (error) {
+      console.error(chalk.red('\n❌ Workflow failed:'), error);
+      process.exit(1);
+    }
   });
 
 program.parse();

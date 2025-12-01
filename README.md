@@ -1,251 +1,282 @@
-# Spec-Kit AI 🤖
+# 🌱 Playwright Spec Toolkit
 
-AI-powered testing toolkit for automated feature testing with Playwright. Built for the GitHub Spec-Kit hackathon, this toolkit helps you automatically generate and execute Playwright tests from markdown specifications.
+> **AI Hackathon Project** - Markdown-driven E2E testing with multi-agent AI architecture
 
-## 🌟 Features
+An AI-powered toolkit for generating and running Playwright tests from markdown scenarios, inspired by [GitHub spec-kit](https://github.com/github/spec-kit).
 
-- **📝 Markdown-based Test Specs**: Write test specifications in simple markdown format
-- **🤖 Agent-Based Architecture**: Each step handled by specialized agents (Parser, Generator, Executor, Validator)
-- **🔄 Auto-Fix & Retry**: Automatically fixes common test failures and retries
-- **📊 Task Tracking**: Real-time visibility into test execution workflow
-- **🔌 Extensible**: Easily add custom agents through the agent registry
-- **🎯 MCP Ready**: Support for Model Context Protocol Playwright server
-- **⚡ CLI Interface**: Simple command-line interface for all operations
+## ✨ What is This?
 
-## 🏗️ Architecture
+Write your E2E tests in **plain English markdown**, and let AI agents transform them into **executable Playwright tests**.
 
-The toolkit uses an **agent-based architecture** where each component is a separate, composable agent:
-
-```
-┌─────────────────────────────────────────┐
-│        Orchestrator Agent               │
-│   (Coordinates entire workflow)         │
-└────────┬────────────────────────────────┘
-         │
-         ├──► MarkdownParser Agent
-         │    (Parses .md specs)
-         │
-         ├──► TestGenerator Agent
-         │    (Generates Playwright tests)
-         │
-         ├──► TestExecutor Agent
-         │    (Runs tests with Playwright)
-         │
-         └──► TestValidator Agent
-              (Validates & auto-fixes failures)
+```markdown
+## Login Test
+1. Navigate to "https://app.example.com/login"
+2. Type "user@example.com" in the email input
+3. Type "password123" in the password input
+4. Click on the "Login" button
+5. Verify that the URL contains "/dashboard"
 ```
 
-## 📦 Installation
+↓ **Becomes** ↓
 
+```typescript
+test('Login Test', async ({ page }) => {
+  await page.goto('https://app.example.com/login');
+  await page.fill('input[type="email"]', 'user@example.com');
+  await page.fill('input[type="password"]', 'password123');
+  await page.click('button:has-text("Login")');
+  await expect(page).toHaveURL(/\/dashboard/);
+});
+```
+
+## 🚀 Features
+
+- 📖 **Markdown-First** - Write test scenarios in natural language
+- 🤖 **Multi-Agent AI** - 5 specialized agents working in pipeline
+- 🔨 **Auto-Generation** - Convert scenarios to Playwright tests
+- 🧠 **MCP Integration** - AI-powered test generation via Model Context Protocol
+- 🏃 **Auto-Execution** - Run tests and collect results
+- 🔧 **Auto-Fix** - Intelligent analysis and fixing of failures
+- 📊 **Auto-Report** - Beautiful markdown reports with insights
+- ⚡ **One Command** - Complete workflow with `all` command
+
+## Architecture
+
+The toolkit follows a multi-agent design where each agent has a specific responsibility:
+
+1. **Scenario Reader Agent** - Parses markdown test scenarios into structured data
+2. **Test Generator Agent** - Generates Playwright test files from scenarios (uses Playwright MCP)
+3. **Test Runner Agent** - Executes Playwright tests and collects results
+4. **Test Fixer Agent** - Analyzes failures and automatically fixes common issues
+5. **Reporter Agent** - Generates detailed test execution reports
+
+## 🎯 Quick Start (2 minutes)
+
+### 1. Install
 ```bash
-# Install dependencies
 npm install
-
-# Build the project
 npm run build
-
-# Initialize a new project
-npm start init
 ```
 
-## 🚀 Quick Start
+### 2. Try It!
+```bash
+# Run the complete workflow on example scenario
+npm run cli all scenarios/login-tests.md
 
-### 1. Create a Test Specification
-
-Create a markdown file in the `specs/` directory:
-
-```markdown
-# Login Feature Test
-URL: https://example.com/login
-Type: common
-Description: Verify login functionality
-
-## Test Steps
-
-1. Navigate to URL
-2. Click on selector: .login-button
-3. Fill input[name='username'] with 'testuser'
-4. Fill input[name='password'] with 'password123'
-5. Click on button[type='submit']
-6. Assert text contains 'Welcome'
+# What happens:
+# ✅ Parses markdown scenario
+# ✅ Generates 3 Playwright test files
+# ✅ Runs the tests
+# ✅ Analyzes failures and fixes them
+# ✅ Creates a detailed report
 ```
 
-### 2. Run Tests
+### 3. View Results
+```bash
+# See generated Playwright tests
+ls tests/generated/
+
+# Read the test execution report
+cat reports/report.md
+```
+
+**That's it!** You just went from markdown to working Playwright tests. 🎉
+
+## CLI Commands
+
+### `playspec all`
+Run the complete workflow (read → generate → run → fix → report)
 
 ```bash
-# Run all tests in specs/ directory
-npm start run
-
-# Run with verbose output
-npm start run -v
-
-# Run with custom spec directory
-npm start run -d ./my-specs
-
-# Run with max retries
-npm start run -r 3
+npm run cli all <scenario.md> [options]
 ```
 
-### 3. Other Commands
+### `playspec read`
+Parse a markdown scenario file
 
 ```bash
-# Parse a single spec file
-npm start parse specs/login.md
-
-# Generate test without executing
-npm start generate specs/login.md
-
-# List all registered agents
-npm start list-agents
-
-# Initialize new project
-npm start init
+npm run cli read <scenario.md> [-v]
 ```
 
-## 📝 Spec File Format
+### `playspec generate`
+Generate Playwright tests from a scenario
 
-Spec files use a simple markdown format:
+```bash
+npm run cli generate <scenario.md> [-o <output-dir>] [-v]
+```
+
+### `playspec run`
+Execute Playwright tests
+
+```bash
+npm run cli run [-d <test-dir>] [-v]
+```
+
+### `playspec fix`
+Analyze and fix failing tests
+
+```bash
+npm run cli fix [-d <test-dir>] [-r <report-file>] [-v]
+```
+
+### `playspec report`
+Generate test execution report
+
+```bash
+npm run cli report [-i <results.json>] [-o <report.md>] [-v]
+```
+
+## Markdown Scenario Format
+
+### Basic Structure
 
 ```markdown
-# Test Name
-URL: https://your-url.com
-Type: common|custom
-Description: Optional test description
+# Feature Name
 
-## Test Steps
+Brief description of the feature being tested.
 
-1. Navigate to URL
-2. Click on selector: CSS_SELECTOR
-3. Fill SELECTOR with 'value'
-4. Assert text contains 'expected text'
-5. Wait 2000
+## Test Case Name
+
+Description of what this test verifies.
+
+### Test Steps
+
+1. Navigate to "https://example.com"
+2. Click on the "Button Text" button
+3. Type "value" in the input field
+4. Verify that the element is visible
+
+### Expected Results
+
+- List of expected outcomes
+- What should happen when test passes
 ```
 
 ### Supported Actions
 
-- **Navigate**: `Navigate to URL`
-- **Click**: `Click on selector: .button`
-- **Fill**: `Fill input[name='field'] with 'value'`
-- **Assert Text**: `Assert text contains 'text'`
-- **Assert Visible**: `Assert selector: .element`
-- **Wait**: `Wait 2000` (milliseconds)
+- **Navigate**: `Navigate to "URL"`
+- **Click**: `Click on "element"`
+- **Type**: `Type "text" in "element"`
+- **Select**: `Select "option" from "dropdown"`
+- **Verify**: `Verify that "condition"`
+- **Wait**: `Wait for "element"`
+- **Hover**: `Hover on "element"`
 
-## 🔧 Extending with Custom Agents
+### Preconditions (Optional)
 
-The toolkit is designed to be easily extensible. Create a new agent:
+```markdown
+### Preconditions
 
-```typescript
-import { Agent } from 'spec-kit-ai';
-
-export class MyCustomAgent extends Agent<InputType, OutputType> {
-  get name(): string {
-    return 'MyCustomAgent';
-  }
-  
-  async execute(input: InputType): Promise<AgentResult<OutputType>> {
-    // Your custom logic here
-    return {
-      success: true,
-      data: { /* your output */ }
-    };
-  }
-}
-
-// Register your agent
-import { agentRegistry } from 'spec-kit-ai';
-agentRegistry.register('MyCustomAgent', MyCustomAgent);
+- User is logged in
+- Database is seeded with test data
 ```
 
-## 🎯 Auto-Fix Capabilities
+### Expected Results (Optional)
 
-The TestValidator agent automatically attempts to fix:
+```markdown
+### Expected Results
 
-- **Timeout Issues**: Adds longer timeouts and wait strategies
-- **Selector Issues**: Makes selectors more resilient with fallbacks
-- **Navigation Issues**: Adjusts wait strategies for page loads
-- **Assertion Issues**: Adds appropriate timeouts to assertions
+- Form is submitted successfully
+- User sees confirmation message
+```
 
-Failed tests are automatically retried with fixes applied (configurable retry count).
+## Example Scenarios
 
-## 📊 Task Tracking
+Two example scenarios are provided:
 
-The Orchestrator agent tracks all task execution:
+1. **`scenarios/login-tests.md`** - Common login test cases
+2. **`scenarios/shopping-cart-tests.md`** - E-commerce cart functionality
+
+Try them out:
 
 ```bash
-# Run with verbose mode to see task logs
-npm start run -v
+npm run cli all scenarios/login-tests.md
+npm run cli all scenarios/shopping-cart-tests.md
 ```
 
-Output includes:
-- Task execution status (pending/running/completed/failed)
-- Agent responsible for each task
-- Execution duration
-- Success/failure indicators
-
-## 🔌 MCP Playwright Server Support
-
-The toolkit is ready for MCP (Model Context Protocol) integration:
-
-```bash
-# Run with MCP support
-npm start run --mcp
-```
-
-*Note: MCP server implementation is prepared in the codebase and can be connected when available.*
-
-## 📁 Project Structure
+## Project Structure
 
 ```
-spec-kit-ai/
+hackathon/
 ├── src/
-│   ├── agent.ts                 # Base Agent class & registry
-│   ├── types.ts                 # TypeScript interfaces
-│   ├── cli.ts                   # CLI implementation
-│   ├── index.ts                 # Public API exports
-│   └── agents/
-│       ├── markdown-parser.agent.ts
-│       ├── test-generator.agent.ts
-│       ├── test-executor.agent.ts
-│       ├── test-validator.agent.ts
-│       └── orchestrator.agent.ts
-├── examples/                    # Example spec files
-├── specs/                       # Your test specifications
-├── generated-tests/             # Generated Playwright tests
-└── package.json
+│   ├── agents/
+│   │   ├── scenario-reader.ts    # Markdown parser agent
+│   │   ├── test-generator.ts     # Test generation agent
+│   │   ├── test-runner.ts        # Test execution agent
+│   │   ├── test-fixer.ts         # Test fixing agent
+│   │   └── reporter.ts           # Report generation agent
+│   └── cli.ts                    # CLI interface
+├── scenarios/                    # Test scenarios in markdown
+├── tests/generated/              # Generated Playwright tests
+├── reports/                      # Test execution reports
+├── package.json
+├── tsconfig.json
+└── playwright.config.ts
 ```
 
-## 🎨 Example Specs
+## MCP Integration
 
-Check the `examples/` directory for sample specifications:
+The toolkit uses **Model Context Protocol (MCP)** for AI-enhanced test generation!
 
-- `login.md` - Basic login flow
-- `search.md` - Search functionality
-- `registration.md` - User registration
-- `checkout.md` - E-commerce checkout flow
+### ✨ What is MCP?
 
-## 🤝 Contributing
+MCP is an open protocol by Anthropic that standardizes how AI applications connect to data sources and tools. It's like "USB-C for AI" - providing a universal connector for AI capabilities.
 
-This is a hackathon project built for the GitHub Spec-Kit initiative. Contributions welcome!
+### 🚀 How to Use
 
-### Adding New Agents
+```bash
+# MCP-enhanced generation (enabled by default)
+npm run cli generate scenarios/login-tests.md -v
 
-1. Create agent class extending `Agent<TInput, TOutput>`
-2. Implement `name` getter and `execute` method
-3. Register in `cli.ts` or your custom entry point
-4. Use in orchestrator or standalone
+# Output shows:
+# Using MCP-enhanced generation
+# MCP Test Generator initialized
+# ✓ MCP generator connected
 
-### Adding New Test Actions
+# Disable MCP if needed
+npm run cli generate scenarios/login-tests.md --no-mcp
+```
 
-Edit `markdown-parser.agent.ts` to add new step parsers and `test-generator.agent.ts` to add Playwright code generation.
+### 🎯 Benefits
 
-## 📄 License
+- **Smart Selectors** - AI generates optimal selectors using accessibility roles, data-testid, and semantic patterns
+- **Context-Aware Code** - Understands test intent and generates idiomatic Playwright code  
+- **Best Practices** - Automatically applies proper waiting strategies, error handling, and assertions
+- **Self-Healing Tests** - Creates resilient selectors that adapt to minor UI changes
+
+### 📊 Example Improvement
+
+**Before MCP:**
+```typescript
+await page.fill('input', 'test@example.com');
+await page.click('button:has-text("the Login")');
+```
+
+**After MCP:**
+```typescript
+// Smart selector with multiple fallback strategies
+await page.locator('input[type="email"], input[name="email"], [data-testid*="email"]').fill('test@example.com');
+
+// Accessible selector with role attribute
+await page.locator('button:has-text("Login"), [role="button"]:has-text("Login")').click();
+```
+
+### 📖 Learn More
+
+See **[`MCP-INTEGRATION.md`](MCP-INTEGRATION.md)** for complete documentation:
+- Architecture details
+- Smart selector generation logic
+- Configuration options
+- Future enhancements
+
+## Contributing
+
+This toolkit was built for an AI hackathon. Contributions and improvements are welcome!
+
+## License
 
 MIT
 
-## 🙏 Acknowledgments
-
-Inspired by [github/spec-kit](https://github.com/github/spec-kit) - A toolkit for testing features against specifications.
-
 ---
 
-**Built for AI Hackathon** 🚀 | **Powered by Playwright** 🎭 | **Agent-Based** 🤖
+Built with ❤️ for the AI Hackathon
