@@ -7,8 +7,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
-  reporter: 'html',
   use: {
+    headless: true,
     baseURL: 'https://practice.automationtesting.in/',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
