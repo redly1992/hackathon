@@ -4,7 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="74b1ca73-f6b8-427d-94f9-3e87e8c2aa86" name="Changes" comment="aaaa" />
+    <list default="true" id="74b1ca73-f6b8-427d-94f9-3e87e8c2aa86" name="Changes" comment="aaaa">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/agents/agent-a.md" beforeDir="false" afterPath="$PROJECT_DIR$/agents/agent-a.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/agents/agent-b.md" beforeDir="false" afterPath="$PROJECT_DIR$/agents/agent-b.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenarios/search-test.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/test-results/.last-run.json" beforeDir="false" afterPath="$PROJECT_DIR$/test-results/.last-run.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test-results/tests-product-search-Produ-16f8a--and-navigation-links-exist/error-context.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/test-results/tests-product-search-Produ-93f79--verify-slider-images-exist/error-context.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/product-search.spec.js" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -69,7 +79,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1764576246395</updated>
-      <workItem from="1764576247604" duration="4548000" />
+      <workItem from="1764576247604" duration="7073000" />
     </task>
     <task id="LOCAL-00001" summary="aaaa">
       <option name="closed" value="true" />
@@ -103,7 +113,15 @@
       <option name="project" value="LOCAL" />
       <updated>1764615691679</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="aaaa">
+      <option name="closed" value="true" />
+      <created>1764620326396</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1764620326396</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

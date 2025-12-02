@@ -128,12 +128,15 @@ if (args.length === 0) {
 Multi-Agent Workflow Tool
 ==========================
 
-Usage: node index.js "<user-input>" [agent-names...]
+Usage: 
+  node index.js "<user-input>" [agent-names...]
+  node index.js --generate-test <scenario-file> [--agent agent-names...]
 
 Examples:
   node index.js "Analyze sales: Q1=100, Q2=150, Q3=200"
   node index.js "Summarize this data" agent-a agent-b
-  node index.js "What are the trends?" agent-a
+  node index.js --generate-test scenarios/search-test.md
+  node index.js --generate-test scenarios/search-test.md --agent agent-a
 
 Available Agents:
 ${getAgents().map(a => `  - ${a.name}`).join('\n')}
@@ -141,8 +144,40 @@ ${getAgents().map(a => `  - ${a.name}`).join('\n')}
   process.exit(0);
 }
 
-const userInput = args[0];
-const agentNames = args.slice(1);
+// Parse arguments
+let userInput;
+let agentNames = [];
+
+if (args[0] === '--generate-test') {
+  // Handle --generate-test flag
+  if (!args[1]) {
+    console.error('❌ Error: --generate-test requires a scenario file path');
+    process.exit(1);
+  }
+  
+  const scenarioFile = args[1];
+  try {
+    userInput = readFileSync(scenarioFile, 'utf-8');
+    console.log(`📄 Loaded scenario from: ${scenarioFile}\n`);
+  } catch (error) {
+    console.error(`❌ Error reading scenario file "${scenarioFile}":`, error.message);
+    process.exit(1);
+  }
+  
+  // Check for --agent flag
+  const agentIndex = args.indexOf('--agent');
+  if (agentIndex !== -1) {
+    agentNames = args.slice(agentIndex + 1);
+  } else {
+    // Default to all agents in the agents folder
+    const availableAgents = getAgents();
+    agentNames = availableAgents.map(a => a.name);
+  }
+} else {
+  // Original behavior: direct input
+  userInput = args[0];
+  agentNames = args.slice(1);
+}
 
 // Run the workflow
 try {
